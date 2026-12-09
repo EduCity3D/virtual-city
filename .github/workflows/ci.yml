@@ -1,0 +1,19 @@
+name: CI - validate EduCity repo
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Required files exist
+        run: |
+          test -f README.md
+          test -f docs/خريطة-المدينة.md
+          test -f docs/المدرسة/السنة-الأولى/كتاب-التلميذ.md
+      - name: Validate JSON files
+        run: |
+          python3 -c "import glob, json; [json.load(open(f, encoding='utf-8')) for f in glob.glob('**/*.json', recursive=True)]; print('JSON OK')"
